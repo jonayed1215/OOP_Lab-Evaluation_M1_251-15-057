@@ -1,0 +1,15 @@
+package com.mycompany.problem2_251-15-057_68m1_Jonayed;
+import java.util.Scanner; 
+public class Main { 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+ 
+        double salary = sc.nextDouble(); 
+        double sales = sc.nextDouble(); 
+         
+        double total =salary +(sales*0.15); 
+        System.out.println("TOTAL pay =  %.2f%", total); 
+       
+    } 
+}
