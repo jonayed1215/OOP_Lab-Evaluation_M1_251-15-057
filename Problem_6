@@ -1,0 +1,44 @@
+package com.mycompany.problem_6_251_15_057._68m1.Jonayed;
+
+public abstract class Vehicle {
+    abstract double fue();
+       abstract String getname();
+       void dis(){
+           System.out.print("Vehicle "+getname());
+            System.out.print("fue "+fue());
+            
+           
+       }
+       
+}
+
+ class Car extends Vehicle {
+    double fue()
+    {
+        return 15.5;
+        
+    }
+    String getname(){
+        return "Car";
+    }
+}
+
+
+ class Bike extends Vehicle {
+    double fue(){
+        return 45.0;
+        String getname(){
+        return "Bike";
+    }
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args){
+        Car car=new Car();
+        Bike b= new Bike();
+        car.dis();
+        b.dis();
+    }
+}
