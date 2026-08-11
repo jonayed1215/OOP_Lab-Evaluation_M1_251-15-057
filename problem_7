@@ -1,0 +1,87 @@
+package com.mycompany.problem7_251_15_057_68m1_Jonayed;
+import java.util.Scanner;
+
+public class maainnn {
+
+    static class InvalidDaysException extends Exception {
+        InvalidDaysException(String message) {
+            super(message);
+        }
+    }
+
+    interface Returnable {
+        double returnItem(int daysLate) throws InvalidDaysException;
+    }
+
+    static abstract class LibraryItem implements Returnable {
+
+        String title;
+
+        LibraryItem(String title) {
+            this.title = title;
+        }
+
+        abstract double finePerDay();
+
+        public double returnItem(int daysLate)
+                throws InvalidDaysException {
+
+            if (daysLate < 0) {
+                throw new InvalidDaysException(
+                    "daysLate cannot be negative"
+                );
+            }
+
+            return finePerDay() * daysLate;
+        }
+    }
+
+    static class Book extends LibraryItem {
+
+        Book(String title) {
+            super(title);
+        }
+
+        double finePerDay() {
+            return 5.0;
+        }
+    }
+
+    static class DVD extends LibraryItem {
+
+        DVD(String title) {
+            super(title);
+        }
+
+        double finePerDay() {
+            return 10.0;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Book book = new Book("Book");
+        DVD dvd = new DVD("DVD");
+
+        int bookDays = sc.nextInt();
+        int dvdDays = sc.nextInt();
+
+        try {
+            double fine = book.returnItem(bookDays);
+            System.out.printf("Book fine: %.2f%n", fine);
+        } catch (InvalidDaysException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        try {
+            double fine = dvd.returnItem(dvdDays);
+            System.out.printf("DVD fine: %.2f%n", fine);
+        } catch (InvalidDaysException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        sc.close();
+    }
+}
